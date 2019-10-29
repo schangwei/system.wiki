@@ -53,7 +53,7 @@ ls –l /etc/system/system/default.target
 * [Service]：与特定类型相关的专用选项；此处为Service类型
 * [Install]：定义由“systemctl enable及systemctl disable”命令在实现服务启用或禁用时用到的一些选项
 
-## unit段常用选项
+## Unit段常用选项
 * Description：描述信息
 * After：定义unit的启动次序，表示当前unit应该晚育那些unit启动，其功能与before相反
 * Requires：依赖到的其他units，强依赖，被一来的units无法激活时，当前unit即无法激活
