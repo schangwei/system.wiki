@@ -29,3 +29,15 @@
     * enabled：开机启动
     * disabled：开机不启动
     * static：开机不启动，但可以被另一个启用的服务激活
+* 查看依赖性: systemctl list-dependencies graphical.target
+* 查看默认运行级别: systemctl get-default
+* 级别切换: systemctl isolate muti-user.target  注意：只有当/lib/system/system/*.target文件中AllowIsolate=yes时才能奇幻（修改文件需执行systemctl daemon-reload生效）
+* 设定默认运行级别: systemctl set-default muti-user.target (实则将multi-user.target链接至default.target)
+ls –l /etc/system/system/default.target
+* 进入紧急救援模式: systemctl rescue
+* 切换至emergency模式: systemctl emergency
+* 关机：systemctl halt systemctl poweroff
+* 重启：systemctl reboot
+* 挂起：systemctl suspend
+* 休眠：systemctl hibernate
+* 休眠并挂起：systemctl hybrid-sleep
