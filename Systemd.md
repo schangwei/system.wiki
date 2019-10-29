@@ -73,7 +73,8 @@ ls –l /etc/system/system/default.target
 * ExeStartPost：ExecStart后运行
 * ExecStop：指明停止unit要运行的命令或脚本
 * Restart：当设定Restart=1时，则当次daemon服务意外终止后，会在此自动启动此服务
-* Install段常用选项
+
+## Install段常用选项
 * Alias：别名(可使用systemctl command Alial.service)
 * RequiredBy:被那些units所依赖，强依赖
 * WantedBy：被那些units所依赖，弱依赖
