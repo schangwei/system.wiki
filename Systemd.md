@@ -55,8 +55,8 @@ ls –l /etc/system/system/default.target
 
 ## Unit段常用选项
 * Description：描述信息
-* After：定义unit的启动次序，表示当前unit应该晚育那些unit启动，其功能与before相反
-* Requires：依赖到的其他units，强依赖，被一来的units无法激活时，当前unit即无法激活
+* After：定义unit的启动次序，表示当前unit应该晚于哪些unit启动，其功能与before相反
+* Requires：依赖到的其他units，强依赖，被依赖的units无法激活时，当前unit即无法激活
 * Wants：依赖到的其他units，弱依赖
 * Conflicts：定义units间的冲突关系
 
