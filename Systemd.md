@@ -41,3 +41,41 @@ ls –l /etc/system/system/default.target
 * 挂起：systemctl suspend
 * 休眠：systemctl hibernate
 * 休眠并挂起：systemctl hybrid-sleep
+
+# 配置文件
+## unit文件格式
+以#开头的行后面的内容会被认为是注释
+相关布尔值，1、yes、on、ture都是开启，0、no、off、false都是关闭
+时间单位默认是秒
+
+## Unit文件组成
+* [Unit]：定义与Unit类型无关的通用选项，用于提供unit的扫描信息，unit行为及依赖关系等
+* [Service]：与特定类型相关的专用选项；此处为Service类型
+* [Install]：定义由“systemctl enable及systemctl disable”命令在实现服务启用或禁用时用到的一些选项
+
+## unit段常用选项
+* Description：描述信息
+* After：定义unit的启动次序，表示当前unit应该晚育那些unit启动，其功能与before相反
+* Requires：依赖到的其他units，强依赖，被一来的units无法激活时，当前unit即无法激活
+* Wants：依赖到的其他units，弱依赖
+* Conflicts：定义units间的冲突关系
+
+## Service段常用选项
+* Type：定义硬性ExecStart及相关参数的功能的unit进程启动类型
+* simple：默认值；这个daemon主要有ExecStart接的指令串来启动，启动后常驻于内存中
+* forking：由ExecStart启动的程序透过spawns延伸出其他子程序来作为此daemon的主要服务原生父程序在启动结束后就会终止
+* onshot：用于执行一项任务，随后立即退出的服务，不会常驻于内存中
+* notify：与simple相同，但约定服务会在就绪后想systemd发送一个信号，需要配合NotifyAccess来让Systemd接收消息
+* idle：与simple类似，要执行这个daemon必须要所有的工作都顺利执行完毕后才会执行。这类的daemon通常是开机到最后才只能即可的服务
+* EnvironmentFile：环境配置文件
+* ExeStart：指明启动unit要运行命令或脚本的绝对路径
+* ExeStartPre：ExecStart前运行
+* ExeStartPost：ExecStart后运行
+* ExecStop：指明停止unit要运行的命令或脚本
+* Restart：当设定Restart=1时，则当次daemon服务意外终止后，会在此自动启动此服务
+* Install段常用选项
+* Alias：别名(可使用systemctl command Alial.service)
+* RequiredBy:被那些units所依赖，强依赖
+* WantedBy：被那些units所依赖，弱依赖
+* Also：安装本服务的时候还要安装别的相关服务
+
