@@ -41,6 +41,9 @@ ls –l /etc/system/system/default.target
 * 挂起：systemctl suspend
 * 休眠：systemctl hibernate
 * 休眠并挂起：systemctl hybrid-sleep
+* 分析systemd启动过程: systemd-analyze 
+* 分析每个进程在引导时花费的时间: systemd-analyze blame
+* 分析启动时的关键链: systemd-analyze critical-chain
 
 # 配置文件
 ## unit文件格式
