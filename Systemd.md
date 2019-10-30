@@ -1,5 +1,5 @@
 # 管理服务
-
+* 重起守护进程: systemctl daemon-reload
 * 命令：systemctl  command name.service
 * 启动：systemctl start name.service
 * 停止：systemctl stop name.service
